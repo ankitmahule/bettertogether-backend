@@ -1,0 +1,2 @@
+const router = require('express').Router(); const { updateCurrentUser, updateLocation } = require('../controllers/user.controller'); const { protect } = require('../middleware/auth'); const validate = require('../middleware/validate'); const { updateProfileSchema } = require('../schemas/auth.schema'); const { locationSchema } = require('../schemas/community.schema');
+router.patch('/me', protect, validate(updateProfileSchema), updateCurrentUser); router.patch('/me/location', protect, validate(locationSchema), updateLocation); module.exports = router;

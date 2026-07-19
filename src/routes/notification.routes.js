@@ -1,0 +1,2 @@
+const router = require('express').Router(); const { protect } = require('../middleware/auth'); const { listNotifications, readNotification, readAllNotifications } = require('../controllers/notification.controller');
+router.use(protect); router.get('/', listNotifications); router.patch('/read-all', readAllNotifications); router.patch('/:notificationId/read', readNotification); module.exports = router;

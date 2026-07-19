@@ -1,0 +1,2 @@
+const router = require('express').Router(); const { protect } = require('../middleware/auth'); const validate = require('../middleware/validate'); const { sendRequest, respondRequest, listConnections } = require('../controllers/connection.controller'); const { connectionActionSchema } = require('../schemas/social.schema');
+router.use(protect); router.get('/', listConnections); router.post('/:userId', sendRequest); router.patch('/:connectionId', validate(connectionActionSchema), respondRequest); module.exports = router;

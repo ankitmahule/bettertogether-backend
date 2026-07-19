@@ -1,0 +1,5 @@
+const Notification = require('../models/Notification'); const ApiError = require('../utils/ApiError'); const asyncHandler = require('../utils/asyncHandler');
+const listNotifications = asyncHandler(async (req, res) => { const notifications = await Notification.find({ recipient: req.user.id }).sort({ createdAt: -1 }).limit(100).populate('actor', 'name username avatarUrl'); res.json({ success: true, notifications }); });
+const readNotification = asyncHandler(async (req, res) => { const notification = await Notification.findOneAndUpdate({ _id: req.params.notificationId, recipient: req.user.id }, { readAt: new Date() }, { new: true }); if (!notification) throw new ApiError(404, 'Notification not found'); res.json({ success: true, notification }); });
+const readAllNotifications = asyncHandler(async (req, res) => { await Notification.updateMany({ recipient: req.user.id, readAt: null }, { readAt: new Date() }); res.status(204).send(); });
+module.exports = { listNotifications, readNotification, readAllNotifications };

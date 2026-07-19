@@ -1,0 +1,8 @@
+const Post = require('../models/Post'); const ApiError = require('../utils/ApiError'); const asyncHandler = require('../utils/asyncHandler');
+const publicUser = 'name username avatarUrl';
+const listPosts = asyncHandler(async (_req, res) => { const posts = await Post.find({ visibility: 'public' }).sort({ createdAt: -1 }).limit(100).populate('author', publicUser).populate('comments.author', publicUser); res.json({ success: true, posts }); });
+const createPost = asyncHandler(async (req, res) => { const post = await Post.create({ ...req.body, author: req.user.id }); await post.populate('author', publicUser); res.status(201).json({ success: true, post }); });
+const likePost = asyncHandler(async (req, res) => { const post = await Post.findById(req.params.postId); if (!post) throw new ApiError(404, 'Post not found'); const index = post.likes.findIndex((id) => id.equals(req.user._id)); if (index === -1) post.likes.push(req.user._id); else post.likes.splice(index, 1); await post.save(); res.json({ success: true, liked: index === -1, likesCount: post.likes.length }); });
+const addComment = asyncHandler(async (req, res) => { const post = await Post.findById(req.params.postId); if (!post) throw new ApiError(404, 'Post not found'); post.comments.push({ author: req.user.id, content: req.body.content }); await post.save(); await post.populate('comments.author', publicUser); res.status(201).json({ success: true, comment: post.comments.at(-1) }); });
+const deletePost = asyncHandler(async (req, res) => { const post = await Post.findOneAndDelete({ _id: req.params.postId, author: req.user.id }); if (!post) throw new ApiError(404, 'Post not found'); res.status(204).send(); });
+module.exports = { listPosts, createPost, likePost, addComment, deletePost };

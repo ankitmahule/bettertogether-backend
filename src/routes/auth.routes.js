@@ -1,0 +1,4 @@
+const router = require('express').Router(); const rateLimit = require('express-rate-limit'); const { register, login, currentUser, logout } = require('../controllers/auth.controller'); const { protect } = require('../middleware/auth'); const validate = require('../middleware/validate'); const { registerSchema, loginSchema } = require('../schemas/auth.schema');
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false, message: { success: false, message: 'Too many attempts. Try again later.' } });
+router.post('/register', authLimiter, validate(registerSchema), register); router.post('/login', authLimiter, validate(loginSchema), login); router.get('/me', protect, currentUser); router.post('/logout', protect, logout);
+module.exports = router;
