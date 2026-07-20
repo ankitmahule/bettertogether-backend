@@ -20,6 +20,9 @@ const configuredOrigins = env.clientUrl
   .split(",")
   .map((url) => url.trim())
   .filter(Boolean);
+const trustedPreviewOrigin = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i;
+const isAllowedOrigin = (origin) =>
+  configuredOrigins.includes(origin) || trustedPreviewOrigin.test(origin);
 const sharedCorsOptions = {
   credentials: true,
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
@@ -30,7 +33,7 @@ const sharedCorsOptions = {
 const productionCorsOptions = {
   ...sharedCorsOptions,
   origin(origin, callback) {
-    if (!origin || configuredOrigins.includes(origin))
+    if (!origin || isAllowedOrigin(origin))
       return callback(null, true);
     return callback(new Error("Origin is not allowed by CORS"));
   },
