@@ -1,25 +1,62 @@
-# BetterTogether API
+# BetterTogether Backend
 
-Express and MongoDB API for the BetterTogether web application. It includes JWT authentication and a protected profile API.
+## About
 
-## Run locally
+BetterTogether is a location-aware community platform that helps residents report civic issues, share local updates, connect with neighbors, schedule community meetings, and reach relevant regional authorities.
 
-1. Copy `.env.example` to `.env` and set the MongoDB connection string.
-2. Run `npm install`, then `npm run dev`.
+This repository contains the Express and MongoDB backend API for the BetterTogether web application.
 
-## Endpoints
+## Features
 
-| Method | Path | Authentication | Purpose |
-| --- | --- | --- | --- |
-| GET | `/api/v1/health` | No | Service health check |
-| POST | `/api/v1/auth/register` | No | Create an account |
-| POST | `/api/v1/auth/login` | No | Get a JWT access token |
-| GET | `/api/v1/auth/me` | Bearer token | Get current user |
-| POST | `/api/v1/auth/logout` | Bearer token | Revoke current session |
-| PATCH | `/api/v1/users/me` | Bearer token | Update name, bio, or avatar URL |
-| GET/POST | `/api/v1/posts` | Bearer token | Read/create posts |
-| POST | `/api/v1/posts/:postId/like` | Bearer token | Toggle a post like |
-| POST | `/api/v1/posts/:postId/comments` | Bearer token | Add a comment |
-| GET/POST/PATCH | `/api/v1/connections` | Bearer token | Manage connection requests |
+- User registration, login, JWT sessions, and profile management
+- Saved user GPS location for nearby content and reports
+- Community issue reporting with location, media, endorsements, and resolution status
+- Community feed with posts, images/videos, likes, shares, and comments
+- Connection requests between residents
+- Community meetings, invitations, and RSVP responses
+- Region- and designation-based authority directory
+- MongoDB-backed demo data seeding
 
-Send `Authorization: Bearer <token>` on protected requests. Registration expects `name`, `email`, and a password of 8+ characters containing a letter and number. The API uses signed JWTs and database-backed sessions; since the signing key is generated at server startup, users must sign in again after a server restart.
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+Set your MongoDB connection string in `.env`:
+
+```env
+MONGODB_URI=your-mongodb-connection-string
+CLIENT_URL=http://localhost:3000
+```
+
+### 3. Start the API
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:5000` by default.
+
+### 4. Seed showcase data (optional)
+
+```bash
+npm run seed
+```
+
+### Useful commands
+
+```bash
+npm run dev     # Development server
+npm start       # Production server
+npm run check   # Syntax checks
+npm run seed    # Add/refresh demo data
+```

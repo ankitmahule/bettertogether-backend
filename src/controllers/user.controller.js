@@ -1,4 +1,5 @@
-const asyncHandler = require('../utils/asyncHandler');
+const asyncHandler = require('../utils/asyncHandler'); const User = require('../models/User'); const ApiError = require('../utils/ApiError');
 const updateCurrentUser = asyncHandler(async (req, res) => { Object.assign(req.user, req.body); await req.user.save(); res.json({ success: true, user: req.user.toJSON() }); });
 const updateLocation = asyncHandler(async (req, res) => { req.user.currentLocation = { type: 'Point', coordinates: [req.body.longitude, req.body.latitude], address: req.body.address || '' }; req.user.locationUpdatedAt = new Date(); await req.user.save(); res.json({ success: true, location: req.user.currentLocation, locationUpdatedAt: req.user.locationUpdatedAt }); });
-module.exports = { updateCurrentUser, updateLocation };
+const getPublicProfile = asyncHandler(async (req, res) => { const user = await User.findById(req.params.userId).select('name username avatarUrl bio currentLocation createdAt'); if (!user) throw new ApiError(404, 'Community member not found'); const profile = user.toJSON(); res.json({ success: true, user: { id: profile.id, name: profile.name, username: profile.username, avatarUrl: profile.avatarUrl, bio: profile.bio, locality: profile.currentLocation?.address || '', joinedAt: profile.createdAt } }); });
+module.exports = { updateCurrentUser, updateLocation, getPublicProfile };

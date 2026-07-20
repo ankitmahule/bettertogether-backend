@@ -13,6 +13,7 @@ const issueRoutes = require("./routes/issue.routes");
 const meetingRoutes = require("./routes/meeting.routes");
 const notificationRoutes = require("./routes/notification.routes");
 const uploadRoutes = require("./routes/upload.routes");
+const authorityRoutes = require("./routes/authority.routes");
 const databaseReady = require("./middleware/database");
 const { notFound, errorHandler } = require("./middleware/error");
 const configuredOrigins = env.clientUrl
@@ -66,6 +67,7 @@ app.use("/api/v1/issues", issueRoutes);
 app.use("/api/v1/meetings", meetingRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
 app.use("/api/v1/uploads", uploadRoutes);
+app.use("/api/v1/authorities", authorityRoutes);
 app.use(notFound);
 app.use(errorHandler);
 module.exports = app;

@@ -8,6 +8,7 @@ require('../models/Issue');
 require('../models/Meeting');
 require('../models/MeetingInvitation');
 require('../models/Notification');
+require('../models/Authority');
 async function connectDatabase() {
   mongoose.set('strictQuery', true);
   await mongoose.connect(env.mongoUri, { serverSelectionTimeoutMS: 5000 });
